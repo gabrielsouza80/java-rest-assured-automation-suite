@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
 import com.gabriel.endpoints.UsersEndpoint;
+import com.gabriel.payloads.UserPayload;
 
 import io.restassured.response.Response;
 
@@ -55,10 +56,10 @@ class UsersCrudTest extends BaseTest {
     @Test
     @DisplayName("TC48 - POST /users should create a new user")
     void shouldCreateNewUser() {
-        Map<String, Object> payload = Map.of(
-                "name", "Gabriel QA",
-                "username", "gabriel.qa",
-                "email", "gabriel.qa@example.com");
+        Map<String, Object> payload = UserPayload.create(
+                "Gabriel QA",
+                "gabriel.qa",
+                "gabriel.qa@example.com");
 
         Response response = usersEndpoint.createUser(payload);
 
@@ -72,11 +73,11 @@ class UsersCrudTest extends BaseTest {
     @Test
     @DisplayName("TC49 - PUT /users/{id} should update an existing user")
     void shouldUpdateExistingUser() {
-        Map<String, Object> payload = Map.of(
-                "id", EXISTING_USER_ID,
-                "name", "Updated User",
-                "username", "updated.user",
-                "email", "updated.user@example.com");
+        Map<String, Object> payload = UserPayload.update(
+                EXISTING_USER_ID,
+                "Updated User",
+                "updated.user",
+                "updated.user@example.com");
 
         Response response = usersEndpoint.updateUser(EXISTING_USER_ID, payload);
 
@@ -90,8 +91,7 @@ class UsersCrudTest extends BaseTest {
     @Test
     @DisplayName("TC50 - PATCH /users/{id} should partially update an existing user")
     void shouldPartiallyUpdateUser() {
-        Map<String, Object> payload = Map.of(
-                "name", "Patched User");
+        Map<String, Object> payload = UserPayload.patch("Patched User");
 
         Response response = usersEndpoint.patchUser(EXISTING_USER_ID, payload);
 

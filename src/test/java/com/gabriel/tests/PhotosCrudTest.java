@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
 import com.gabriel.endpoints.PhotosEndpoint;
+import com.gabriel.payloads.PhotoPayload;
 
 import io.restassured.response.Response;
 
@@ -55,11 +56,11 @@ class PhotosCrudTest extends BaseTest {
     @Test
     @DisplayName("TC80 - POST /photos should create a new photo")
     void shouldCreateNewPhoto() {
-        Map<String, Object> payload = Map.of(
-                "albumId", EXISTING_ALBUM_ID,
-                "title", "Automation Photo",
-                "url", "https://example.com/photo.jpg",
-                "thumbnailUrl", "https://example.com/thumb.jpg");
+        Map<String, Object> payload = PhotoPayload.create(
+                EXISTING_ALBUM_ID,
+                "Automation Photo",
+                "https://example.com/photo.jpg",
+                "https://example.com/thumb.jpg");
 
         Response response = photosEndpoint.createPhoto(payload);
 
@@ -73,12 +74,12 @@ class PhotosCrudTest extends BaseTest {
     @Test
     @DisplayName("TC81 - PUT /photos/{id} should update an existing photo")
     void shouldUpdateExistingPhoto() {
-        Map<String, Object> payload = Map.of(
-                "id", EXISTING_PHOTO_ID,
-                "albumId", EXISTING_ALBUM_ID,
-                "title", "Updated Photo Title",
-                "url", "https://example.com/updated-photo.jpg",
-                "thumbnailUrl", "https://example.com/updated-thumb.jpg");
+        Map<String, Object> payload = PhotoPayload.update(
+                EXISTING_PHOTO_ID,
+                EXISTING_ALBUM_ID,
+                "Updated Photo Title",
+                "https://example.com/updated-photo.jpg",
+                "https://example.com/updated-thumb.jpg");
 
         Response response = photosEndpoint.updatePhoto(EXISTING_PHOTO_ID, payload);
 
@@ -92,8 +93,7 @@ class PhotosCrudTest extends BaseTest {
     @Test
     @DisplayName("TC82 - PATCH /photos/{id} should partially update an existing photo")
     void shouldPartiallyUpdatePhoto() {
-        Map<String, Object> payload = Map.of(
-                "title", "Patched Photo Title");
+        Map<String, Object> payload = PhotoPayload.patch("Patched Photo Title");
 
         Response response = photosEndpoint.patchPhoto(EXISTING_PHOTO_ID, payload);
 

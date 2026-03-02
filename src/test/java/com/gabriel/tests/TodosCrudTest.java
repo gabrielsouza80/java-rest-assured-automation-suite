@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
 import com.gabriel.endpoints.TodosEndpoint;
+import com.gabriel.payloads.TodoPayload;
 
 import io.restassured.response.Response;
 
@@ -54,10 +55,10 @@ class TodosCrudTest extends BaseTest {
     @Test
     @DisplayName("TC56 - POST /todos should create a new todo")
     void shouldCreateNewTodo() {
-        Map<String, Object> payload = Map.of(
-                "title", "Learn Rest Assured",
-                "completed", false,
-                "userId", 1);
+        Map<String, Object> payload = TodoPayload.create(
+                "Learn Rest Assured",
+                false,
+                1);
 
         Response response = todosEndpoint.createTodo(payload);
 
@@ -71,11 +72,11 @@ class TodosCrudTest extends BaseTest {
     @Test
     @DisplayName("TC57 - PUT /todos/{id} should update an existing todo")
     void shouldUpdateExistingTodo() {
-        Map<String, Object> payload = Map.of(
-                "id", EXISTING_TODO_ID,
-                "title", "Updated Todo",
-                "completed", true,
-                "userId", 1);
+        Map<String, Object> payload = TodoPayload.update(
+                EXISTING_TODO_ID,
+                "Updated Todo",
+                true,
+                1);
 
         Response response = todosEndpoint.updateTodo(EXISTING_TODO_ID, payload);
 
@@ -89,8 +90,7 @@ class TodosCrudTest extends BaseTest {
     @Test
     @DisplayName("TC58 - PATCH /todos/{id} should partially update an existing todo")
     void shouldPartiallyUpdateTodo() {
-        Map<String, Object> payload = Map.of(
-                "completed", true);
+        Map<String, Object> payload = TodoPayload.patch(true);
 
         Response response = todosEndpoint.patchTodo(EXISTING_TODO_ID, payload);
 

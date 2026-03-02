@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
 import com.gabriel.endpoints.CommentsEndpoint;
+import com.gabriel.payloads.CommentPayload;
 
 import io.restassured.response.Response;
 
@@ -55,11 +56,11 @@ class CommentsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC64 - POST /comments should create a new comment")
     void shouldCreateNewComment() {
-        Map<String, Object> payload = Map.of(
-                "postId", EXISTING_POST_ID,
-                "name", "Automation Comment",
-                "email", "automation.comment@example.com",
-                "body", "This is a synthetic comment for API tests");
+        Map<String, Object> payload = CommentPayload.create(
+                EXISTING_POST_ID,
+                "Automation Comment",
+                "automation.comment@example.com",
+                "This is a synthetic comment for API tests");
 
         Response response = commentsEndpoint.createComment(payload);
 
@@ -73,12 +74,12 @@ class CommentsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC65 - PUT /comments/{id} should update an existing comment")
     void shouldUpdateExistingComment() {
-        Map<String, Object> payload = Map.of(
-                "id", EXISTING_COMMENT_ID,
-                "postId", EXISTING_POST_ID,
-                "name", "Updated Comment Name",
-                "email", "updated.comment@example.com",
-                "body", "Updated comment body");
+        Map<String, Object> payload = CommentPayload.update(
+                EXISTING_COMMENT_ID,
+                EXISTING_POST_ID,
+                "Updated Comment Name",
+                "updated.comment@example.com",
+                "Updated comment body");
 
         Response response = commentsEndpoint.updateComment(EXISTING_COMMENT_ID, payload);
 
@@ -92,8 +93,7 @@ class CommentsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC66 - PATCH /comments/{id} should partially update an existing comment")
     void shouldPartiallyUpdateComment() {
-        Map<String, Object> payload = Map.of(
-                "name", "Patched Comment Name");
+        Map<String, Object> payload = CommentPayload.patch("Patched Comment Name");
 
         Response response = commentsEndpoint.patchComment(EXISTING_COMMENT_ID, payload);
 

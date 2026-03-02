@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
 import com.gabriel.endpoints.AlbumsEndpoint;
+import com.gabriel.payloads.AlbumPayload;
 
 import io.restassured.response.Response;
 
@@ -54,9 +55,9 @@ class AlbumsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC72 - POST /albums should create a new album")
     void shouldCreateNewAlbum() {
-        Map<String, Object> payload = Map.of(
-                "userId", EXISTING_USER_ID,
-                "title", "Automation Album");
+        Map<String, Object> payload = AlbumPayload.create(
+                EXISTING_USER_ID,
+                "Automation Album");
 
         Response response = albumsEndpoint.createAlbum(payload);
 
@@ -69,10 +70,10 @@ class AlbumsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC73 - PUT /albums/{id} should update an existing album")
     void shouldUpdateExistingAlbum() {
-        Map<String, Object> payload = Map.of(
-                "id", EXISTING_ALBUM_ID,
-                "userId", EXISTING_USER_ID,
-                "title", "Updated Album Title");
+        Map<String, Object> payload = AlbumPayload.update(
+                EXISTING_ALBUM_ID,
+                EXISTING_USER_ID,
+                "Updated Album Title");
 
         Response response = albumsEndpoint.updateAlbum(EXISTING_ALBUM_ID, payload);
 
@@ -85,8 +86,7 @@ class AlbumsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC74 - PATCH /albums/{id} should partially update an existing album")
     void shouldPartiallyUpdateAlbum() {
-        Map<String, Object> payload = Map.of(
-                "title", "Patched Album Title");
+        Map<String, Object> payload = AlbumPayload.patch("Patched Album Title");
 
         Response response = albumsEndpoint.patchAlbum(EXISTING_ALBUM_ID, payload);
 
