@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project name="maven-antrun-" default="main">
-  <target name="main">
-    <mkdir dir="C:\Gabriel\projects\rest-assured\java-rest-assured-automation-suite\target\classes" />
-    <copy todir="C:\Gabriel\projects\rest-assured\java-rest-assured-automation-suite\target\classes" overwrite="true">
-      <fileset dir="C:\Gabriel\projects\rest-assured\java-rest-assured-automation-suite\target\test-classes" />
-    </copy>
-  </target>
-</project>

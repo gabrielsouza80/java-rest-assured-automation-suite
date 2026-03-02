@@ -61,6 +61,67 @@ api.practice.base.url=https://jsonplaceholder.typicode.com
     - `GET /posts?userId=1` (filter)
     - `GET /posts/1/comments` (nested route)
 
+- `UsersCrudTest`: full CRUD + filter by username
+    - `GET /users`
+    - `GET /users/1`
+    - `GET /users/99999` (not found)
+    - `POST /users`
+    - `PUT /users/1`
+    - `PATCH /users/1`
+    - `DELETE /users/1`
+    - `GET /users?username=Bret` (filter)
+
+- `TodosCrudTest`: full CRUD + filter by completion
+    - `GET /todos`
+    - `GET /todos/1`
+    - `GET /todos/99999` (not found)
+    - `POST /todos`
+    - `PUT /todos/1`
+    - `PATCH /todos/1`
+    - `DELETE /todos/1`
+    - `GET /todos?completed=true` (filter)
+
+- `CommentsCrudTest`: full CRUD + filter by post
+    - `GET /comments`
+    - `GET /comments/1`
+    - `GET /comments/99999` (not found)
+    - `POST /comments`
+    - `PUT /comments/1`
+    - `PATCH /comments/1`
+    - `DELETE /comments/1`
+    - `GET /comments?postId=1` (filter)
+
+- `AlbumsCrudTest`: full CRUD + filter by user
+    - `GET /albums`
+    - `GET /albums/1`
+    - `GET /albums/99999` (not found)
+    - `POST /albums`
+    - `PUT /albums/1`
+    - `PATCH /albums/1`
+    - `DELETE /albums/1`
+    - `GET /albums?userId=1` (filter)
+
+- `PhotosCrudTest`: full CRUD + filter by album
+    - `GET /photos`
+    - `GET /photos/1`
+    - `GET /photos/99999` (not found)
+    - `POST /photos`
+    - `PUT /photos/1`
+    - `PATCH /photos/1`
+    - `DELETE /photos/1`
+    - `GET /photos?albumId=1` (filter)
+
+## Routes by Resource
+
+| Resource | List | By Id | Filter | Nested Route |
+|---|---|---|---|---|
+| posts | `/posts` | `/posts/{id}` | `/posts?userId={userId}` | `/posts/{id}/comments` |
+| comments | `/comments` | `/comments/{id}` | `/comments?postId={postId}` | n/a |
+| albums | `/albums` | `/albums/{id}` | `/albums?userId={userId}` | n/a |
+| photos | `/photos` | `/photos/{id}` | `/photos?albumId={albumId}` | n/a |
+| todos | `/todos` | `/todos/{id}` | `/todos?completed={completed}` | n/a |
+| users | `/users` | `/users/{id}` | `/users?username={username}` | n/a |
+
 - `PostPayloadTest`: validates payload assembly for create and update
 - `TestDataTest`: validates reading test data from JSON
 - `TestConfigTest`: validates reading project configuration
