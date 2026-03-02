@@ -13,26 +13,26 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public final class TestData {
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
-    private static final JsonNode ROOT = loadRoot();
+    private static final JsonNode ROOT = loadRoot(TestData.class.getClassLoader(),
+            Path.of("src", "test", "resources", "data", "tests-data.json"));
 
     private TestData() {
     }
 
-    private static JsonNode loadRoot() {
-        try (InputStream inputStream = openTestDataStream()) {
+    static JsonNode loadRoot(ClassLoader classLoader, Path fallbackPath) {
+        try (InputStream inputStream = openTestDataStream(classLoader, fallbackPath)) {
             return OBJECT_MAPPER.readTree(inputStream);
         } catch (IOException error) {
             throw new IllegalStateException("Failed to load test data.", error);
         }
     }
 
-    private static InputStream openTestDataStream() throws IOException {
-        InputStream classpathStream = TestData.class.getClassLoader().getResourceAsStream("data/tests-data.json");
+    static InputStream openTestDataStream(ClassLoader classLoader, Path fallbackPath) throws IOException {
+        InputStream classpathStream = classLoader.getResourceAsStream("data/tests-data.json");
         if (classpathStream != null) {
             return classpathStream;
         }
 
-        Path fallbackPath = Path.of("src", "test", "resources", "data", "tests-data.json");
         if (Files.exists(fallbackPath)) {
             return Files.newInputStream(fallbackPath);
         }

@@ -36,6 +36,8 @@ class PostsCrudTest extends BaseTest {
     private static final int EXISTING_POST_ID = 1;
     // Id expected to be missing in the API.
     private static final int NON_EXISTENT_POST_ID = 99999;
+    // User id expected to have no posts in JSONPlaceholder.
+    private static final int NON_EXISTENT_USER_ID = 99999;
     // Endpoint object reused across all tests.
     private final PostsEndpoint postsEndpoint = new PostsEndpoint();
 
@@ -224,5 +226,97 @@ class PostsCrudTest extends BaseTest {
         assertThat(response.path("size()"), greaterThan(0));
         // Asserts first comment is associated with post id 1.
         assertThat(response.path("[0].postId"), equalTo(EXISTING_POST_ID));
+    }
+
+    // Marks this method as a test.
+    @Test
+    // Human-readable test name.
+    @DisplayName("GET /posts?userId=99999 should return an empty list")
+    // Verifies filter by unknown user id returns empty result.
+    void shouldReturnEmptyListForUnknownUserId() {
+        // Sends GET /posts?userId=99999.
+        Response response = postsEndpoint.getPostsByUserId(NON_EXISTENT_USER_ID);
+
+        // Asserts successful status.
+        assertThat(response.statusCode(), equalTo(200));
+        // Asserts result is an empty list.
+        assertThat(response.path("size()"), equalTo(0));
+    }
+
+    // Marks this method as a test.
+    @Test
+    // Human-readable test name.
+    @DisplayName("GET /posts/99999/comments should return an empty list")
+    // Verifies nested route for unknown post id returns empty list.
+    void shouldReturnEmptyCommentsForUnknownPost() {
+        // Sends GET /posts/99999/comments.
+        Response response = postsEndpoint.getCommentsByPostId(NON_EXISTENT_POST_ID);
+
+        // Asserts successful status.
+        assertThat(response.statusCode(), equalTo(200));
+        // Asserts result is an empty list.
+        assertThat(response.path("size()"), equalTo(0));
+    }
+
+    // Marks this method as a test.
+    @Test
+    // Human-readable test name.
+    @DisplayName("POST /posts with empty payload should still return a generated id")
+    // Verifies API simulation still responds with created status and id.
+    void shouldCreatePostWithEmptyPayload() {
+        // Builds empty payload.
+        Map<String, Object> payload = Map.of();
+
+        // Sends POST /posts.
+        Response response = postsEndpoint.createPost(payload);
+
+        // Asserts resource created status.
+        assertThat(response.statusCode(), equalTo(201));
+        // Asserts generated id exists.
+        assertThat(response.path("id"), notNullValue());
+    }
+
+    // Marks this method as a test.
+    @Test
+    // Human-readable test name.
+    @DisplayName("PUT /posts/99999 should return 500 in JSONPlaceholder")
+    // Verifies current API behavior for non-existing id during full update.
+    void shouldPutNonExistingPostId() {
+        // Builds full update payload for non-existing id.
+        Map<String, Object> payload = PostPayload.update(
+                // Target id.
+                NON_EXISTENT_POST_ID,
+                // New title.
+                "updated non-existing title",
+                // New body.
+                "updated non-existing body",
+                // New user id.
+                1);
+
+        // Sends PUT /posts/99999.
+        Response response = postsEndpoint.updatePost(NON_EXISTENT_POST_ID, payload);
+
+        // Asserts current API error behavior.
+        assertThat(response.statusCode(), equalTo(500));
+    }
+
+    // Marks this method as a test.
+    @Test
+    // Human-readable test name.
+    @DisplayName("PATCH /posts/1 with empty payload should preserve existing fields")
+    // Verifies empty patch does not fail and keeps post id.
+    void shouldPatchWithEmptyPayload() {
+        // Builds empty patch payload.
+        Map<String, Object> payload = Map.of();
+
+        // Sends PATCH /posts/1.
+        Response response = postsEndpoint.patchPost(EXISTING_POST_ID, payload);
+
+        // Asserts successful status.
+        assertThat(response.statusCode(), equalTo(200));
+        // Asserts id remains the target one.
+        assertThat(response.path("id"), equalTo(EXISTING_POST_ID));
+        // Asserts title exists in response.
+        assertThat(response.path("title"), notNullValue());
     }
 }

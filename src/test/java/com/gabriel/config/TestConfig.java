@@ -8,24 +8,25 @@ import java.util.Properties;
 
 public final class TestConfig {
 
-    private static final Properties PROPERTIES = new Properties();
+    private static final Properties PROPERTIES = loadProperties(TestConfig.class.getClassLoader(),
+            Path.of("src", "test", "resources", "config", "config.properties"));
 
-    static {
-        try (InputStream inputStream = openConfigStream()) {
-            PROPERTIES.load(inputStream);
+    static Properties loadProperties(ClassLoader classLoader, Path fallbackPath) {
+        Properties properties = new Properties();
+        try (InputStream inputStream = openConfigStream(classLoader, fallbackPath)) {
+            properties.load(inputStream);
+            return properties;
         } catch (IOException error) {
             throw new IllegalStateException("Failed to load test configuration.", error);
         }
     }
 
-    private static InputStream openConfigStream() throws IOException {
-        InputStream classpathStream = TestConfig.class.getClassLoader()
-                .getResourceAsStream("config/config.properties");
+    static InputStream openConfigStream(ClassLoader classLoader, Path fallbackPath) throws IOException {
+        InputStream classpathStream = classLoader.getResourceAsStream("config/config.properties");
         if (classpathStream != null) {
             return classpathStream;
         }
 
-        Path fallbackPath = Path.of("src", "test", "resources", "config", "config.properties");
         if (Files.exists(fallbackPath)) {
             return Files.newInputStream(fallbackPath);
         }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.gabriel.tests.PostsTrainingTest" time="2.021" tests="9" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.gabriel.tests.PostsTrainingTest" time="1.581" tests="9" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -16,7 +16,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25\bin"/>
-    <property name="sun.java.command" value="C:\Users\ARCOIRIS\AppData\Local\Temp\surefire15090500527306569237\surefirebooter-20260302110335417_3.jar C:\Users\ARCOIRIS\AppData\Local\Temp\surefire15090500527306569237 2026-03-02T11-03-35_265-jvmRun1 surefire-20260302110335417_1tmp surefire_0-20260302110335417_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\ARCOIRIS\AppData\Local\Temp\surefire17392226071476421391\surefirebooter-20260302111337413_3.jar C:\Users\ARCOIRIS\AppData\Local\Temp\surefire17392226071476421391 2026-03-02T11-13-37_287-jvmRun1 surefire-20260302111337413_1tmp surefire_0-20260302111337413_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="C:\Gabriel\projects\rest-assured\java-rest-assured-automation-suite\target\test-classes;C:\Gabriel\projects\rest-assured\java-rest-assured-automation-suite\target\classes;C:\Users\ARCOIRIS\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\ARCOIRIS\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\ARCOIRIS\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\ARCOIRIS\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\ARCOIRIS\.m2\repository\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar;C:\Users\ARCOIRIS\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\ARCOIRIS\.m2\repository\commons-codec\commons-codec\1.11\commons-codec-1.11.jar;C:\Users\ARCOIRIS\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\ARCOIRIS\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\ARCOIRIS\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\ARCOIRIS\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\ARCOIRIS\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\ARCOIRIS\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\ARCOIRIS\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\ARCOIRIS\.m2\repository\org\apache\commons\commons-lang3\3.11\commons-lang3-3.11.jar;C:\Users\ARCOIRIS\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\ARCOIRIS\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\ARCOIRIS\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\ARCOIRIS\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.3\junit-jupiter-5.11.3.jar;C:\Users\ARCOIRIS\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.3\junit-jupiter-api-5.11.3.jar;C:\Users\ARCOIRIS\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ARCOIRIS\.m2\repository\org\junit\platform\junit-platform-commons\1.11.3\junit-platform-commons-1.11.3.jar;C:\Users\ARCOIRIS\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ARCOIRIS\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.3\junit-jupiter-params-5.11.3.jar;C:\Users\ARCOIRIS\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.3\junit-jupiter-engine-5.11.3.jar;C:\Users\ARCOIRIS\.m2\repository\org\junit\platform\junit-platform-engine\1.11.3\junit-platform-engine-1.11.3.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -31,7 +31,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\ARCOIRIS\AppData\Local\Temp\surefire15090500527306569237\surefirebooter-20260302110335417_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\ARCOIRIS\AppData\Local\Temp\surefire17392226071476421391\surefirebooter-20260302111337413_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.1+8-LTS-27"/>
@@ -61,7 +61,7 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="training01GetPostById(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.209">
+  <testcase name="training01GetPostById(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.154">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 01 - GET /posts/1 returns a valid post
@@ -76,7 +76,7 @@ GET /posts/1 endpoint response:
 }
 ]]></system-out>
   </testcase>
-  <testcase name="training02FilterPostsByUserId(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.371">
+  <testcase name="training02FilterPostsByUserId(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.137">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 02 - GET /posts?userId=1 returns filtered list
@@ -89,7 +89,7 @@ Total filtered posts: 10
 - id=3 | title=ea molestias quasi exercitationem repellat qui ipsa sit aut
 ]]></system-out>
   </testcase>
-  <testcase name="training03CreateNewPost(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.241">
+  <testcase name="training03CreateNewPost(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.211">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 03 - POST /posts creates a new post
@@ -104,7 +104,7 @@ POST /posts endpoint response:
 }
 ]]></system-out>
   </testcase>
-  <testcase name="training04UpdatePostWithPut(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.263">
+  <testcase name="training04UpdatePostWithPut(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.256">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 04 - PUT /posts/1 updates full post
@@ -119,7 +119,7 @@ PUT /posts/1 endpoint response:
 }
 ]]></system-out>
   </testcase>
-  <testcase name="training05UpdatePostWithPatch(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.22">
+  <testcase name="training05UpdatePostWithPatch(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.233">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 05 - PATCH /posts/1 updates post partially
@@ -134,7 +134,7 @@ PATCH /posts/1 endpoint response:
 }
 ]]></system-out>
   </testcase>
-  <testcase name="training06RemovePostWithDelete(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.222">
+  <testcase name="training06RemovePostWithDelete(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.202">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 06 - DELETE /posts/1 removes post
@@ -144,7 +144,7 @@ DELETE /posts/1 summary:
 Status HTTP: 200
 ]]></system-out>
   </testcase>
-  <testcase name="training07ListAllPosts(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.203">
+  <testcase name="training07ListAllPosts(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.102">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 07 - GET /posts returns post list
@@ -159,7 +159,7 @@ Total posts: 100
 - id=5 | userId=1 | title=nesciunt quas odio
 ]]></system-out>
   </testcase>
-  <testcase name="training08ListPostComments(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.147">
+  <testcase name="training08ListPostComments(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.161">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 08 - GET /posts/1/comments lists post comments
@@ -172,7 +172,7 @@ Total comments: 5
 - id=3 | email=Nikita@garfield.biz
 ]]></system-out>
   </testcase>
-  <testcase name="training09GetNonExistingPost(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.134">
+  <testcase name="training09GetNonExistingPost(TestInfo)" classname="com.gabriel.tests.PostsTrainingTest" time="0.112">
     <system-out><![CDATA[
 =======================================================
 TEST START: Training 09 - GET /posts/99999 returns 404
