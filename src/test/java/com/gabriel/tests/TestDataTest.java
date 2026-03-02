@@ -24,7 +24,7 @@ class TestDataTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Create post data should contain title, body and userId")
+    @DisplayName("TC37 - Create post data should contain title, body and userId")
     // Verifies create-post dataset contains required fields.
     void shouldLoadCreatePostData() {
         // Loads dataset used for post creation tests.
@@ -43,7 +43,7 @@ class TestDataTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Update data should contain id, title, body and userId")
+    @DisplayName("TC38 - Update data should contain id, title, body and userId")
     // Verifies update dataset contains required fields and expected id.
     void shouldLoadUpdatePostData() {
         // Loads dataset used for full update tests.
@@ -66,7 +66,7 @@ class TestDataTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Patch data should contain id and title")
+    @DisplayName("TC39 - Patch data should contain id and title")
     // Verifies patch dataset contains required fields and expected id.
     void shouldLoadPatchPostData() {
         // Loads dataset used for partial update tests.

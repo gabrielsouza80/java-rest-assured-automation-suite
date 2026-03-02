@@ -62,7 +62,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes first in this class.
     @Order(1)
     // Human-readable name for reports and console output.
-    @DisplayName("Training 01 - GET /posts/1 returns a valid post")
+    @DisplayName("TC26 - Training 01 - GET /posts/1 returns a valid post")
     // Validates GET by id returns an existing post with expected fields.
     void training01GetPostById(TestInfo testInfo) {
         // Prints standardized header using the display name.
@@ -91,7 +91,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes second in this class.
     @Order(2)
     // Human-readable scenario name.
-    @DisplayName("Training 02 - GET /posts?userId=1 returns filtered list")
+    @DisplayName("TC27 - Training 02 - GET /posts?userId=1 returns filtered list")
     // Validates filtering posts by userId returns expected list.
     void training02FilterPostsByUserId(TestInfo testInfo) {
         // Prints test header.
@@ -121,7 +121,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes third in this class.
     @Order(3)
     // Human-readable scenario name.
-    @DisplayName("Training 03 - POST /posts creates a new post")
+    @DisplayName("TC28 - Training 03 - POST /posts creates a new post")
     // Validates creating a post with POST returns expected fields and status.
     void training03CreateNewPost(TestInfo testInfo) {
         // Prints test header.
@@ -161,7 +161,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes fourth in this class.
     @Order(4)
     // Human-readable scenario name.
-    @DisplayName("Training 04 - PUT /posts/1 updates full post")
+    @DisplayName("TC29 - Training 04 - PUT /posts/1 updates full post")
     // Validates full update using PUT on an existing post.
     void training04UpdatePostWithPut(TestInfo testInfo) {
         // Prints test header.
@@ -206,7 +206,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes fifth in this class.
     @Order(5)
     // Human-readable scenario name.
-    @DisplayName("Training 05 - PATCH /posts/1 updates post partially")
+    @DisplayName("TC30 - Training 05 - PATCH /posts/1 updates post partially")
     // Validates partial update using PATCH on an existing post.
     void training05UpdatePostWithPatch(TestInfo testInfo) {
         // Prints test header.
@@ -238,7 +238,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes sixth in this class.
     @Order(6)
     // Human-readable scenario name.
-    @DisplayName("Training 06 - DELETE /posts/1 removes post")
+    @DisplayName("TC31 - Training 06 - DELETE /posts/1 removes post")
     // Validates delete operation returns successful status.
     void training06RemovePostWithDelete(TestInfo testInfo) {
         // Prints test header.
@@ -259,7 +259,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes seventh in this class.
     @Order(7)
     // Human-readable scenario name.
-    @DisplayName("Training 07 - GET /posts returns post list")
+    @DisplayName("TC32 - Training 07 - GET /posts returns post list")
     // Validates listing all posts returns a non-empty collection.
     void training07ListAllPosts(TestInfo testInfo) {
         // Prints test header.
@@ -287,7 +287,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes eighth in this class.
     @Order(8)
     // Human-readable scenario name.
-    @DisplayName("Training 08 - GET /posts/1/comments lists post comments")
+    @DisplayName("TC33 - Training 08 - GET /posts/1/comments lists post comments")
     // Validates listing comments for a specific post.
     void training08ListPostComments(TestInfo testInfo) {
         // Prints test header.
@@ -317,7 +317,7 @@ class PostsTrainingTest extends BaseTest {
     // Executes ninth in this class.
     @Order(9)
     // Human-readable scenario name.
-    @DisplayName("Training 09 - GET /posts/99999 returns 404")
+    @DisplayName("TC34 - Training 09 - GET /posts/99999 returns 404")
     // Validates API behavior when requesting a non-existing post.
     void training09GetNonExistingPost(TestInfo testInfo) {
         // Prints test header.

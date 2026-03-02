@@ -18,7 +18,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 class TestDataInternalTest {
 
     @Test
-    @DisplayName("Should load test data root from fallback file")
+    @DisplayName("TC05 - Should load test data root from fallback file")
     void shouldLoadRootFromFallback() throws Exception {
         Path tempFile = Files.createTempFile("tests-data", ".json");
         Files.writeString(tempFile,
@@ -36,7 +36,7 @@ class TestDataInternalTest {
     }
 
     @Test
-    @DisplayName("Should throw when tests-data file is missing in classpath and fallback")
+    @DisplayName("TC06 - Should throw when tests-data file is missing in classpath and fallback")
     void shouldThrowWhenTestDataIsMissing() {
         ClassLoader emptyClassLoader = new ClassLoader(null) {
         };
@@ -48,7 +48,7 @@ class TestDataInternalTest {
     }
 
     @Test
-    @DisplayName("Should wrap parse error when loading invalid json")
+    @DisplayName("TC07 - Should wrap parse error when loading invalid json")
     void shouldWrapIOExceptionWhenJsonIsInvalid() throws Exception {
         Path tempFile = Files.createTempFile("invalid-tests-data", ".json");
         Files.writeString(tempFile, "{invalid-json}");
@@ -65,7 +65,7 @@ class TestDataInternalTest {
     }
 
     @Test
-    @DisplayName("Should open stream from fallback tests-data file")
+    @DisplayName("TC08 - Should open stream from fallback tests-data file")
     void shouldOpenTestDataStreamFromFallback() throws Exception {
         Path tempFile = Files.createTempFile("tests-data-stream", ".json");
         Files.writeString(tempFile, "{\"posts\":{}}");

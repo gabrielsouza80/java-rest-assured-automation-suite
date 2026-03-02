@@ -44,7 +44,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("GET /posts should return a list of posts")
+    @DisplayName("TC12 - GET /posts should return a list of posts")
     // Verifies listing posts returns HTTP 200 and non-empty collection.
     void shouldListPostsSuccessfully() {
         // Sends GET /posts.
@@ -59,7 +59,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("GET /posts/{id} should return an existing post")
+    @DisplayName("TC13 - GET /posts/{id} should return an existing post")
     // Verifies fetching an existing post returns expected fields.
     void shouldGetPostByIdSuccessfully() {
         // Sends GET /posts/{id} for known existing id.
@@ -78,7 +78,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("GET /posts/{id} should return 404 for a non-existing post")
+    @DisplayName("TC14 - GET /posts/{id} should return 404 for a non-existing post")
     // Verifies API returns 404 for non-existing resource.
     void shouldReturnNotFoundForNonExistingPost() {
         // Sends GET /posts/{id} for expected missing id.
@@ -91,7 +91,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("POST /posts should create a new post")
+    @DisplayName("TC15 - POST /posts should create a new post")
     // Verifies creating a post returns 201 and echoes payload values.
     void shouldCreateNewPost() {
         // Loads test data for create scenario.
@@ -123,7 +123,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("PUT /posts/{id} should update an existing post")
+    @DisplayName("TC16 - PUT /posts/{id} should update an existing post")
     // Verifies full update with PUT returns expected values.
     void shouldUpdateExistingPost() {
         // Loads test data for update scenario.
@@ -160,7 +160,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("PATCH /posts/{id} should partially update a post")
+    @DisplayName("TC17 - PATCH /posts/{id} should partially update a post")
     // Verifies partial update with PATCH changes only provided fields.
     void shouldPartiallyUpdatePost() {
         // Loads test data for patch scenario.
@@ -184,7 +184,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("DELETE /posts/{id} should remove an existing post")
+    @DisplayName("TC18 - DELETE /posts/{id} should remove an existing post")
     // Verifies delete operation returns success status.
     void shouldDeleteExistingPost() {
         // Sends DELETE /posts/{id}.
@@ -197,7 +197,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("GET /posts?userId=1 should filter posts by user")
+    @DisplayName("TC19 - GET /posts?userId=1 should filter posts by user")
     // Verifies userId filter returns only related posts.
     void shouldFilterPostsByUserId() {
         // Sends GET /posts?userId=1.
@@ -214,7 +214,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("GET /posts/1/comments should list comments for a post")
+    @DisplayName("TC20 - GET /posts/1/comments should list comments for a post")
     // Verifies comments endpoint returns comments linked to the post.
     void shouldListCommentsByPost() {
         // Sends GET /posts/1/comments.
@@ -231,7 +231,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("GET /posts?userId=99999 should return an empty list")
+    @DisplayName("TC21 - GET /posts?userId=99999 should return an empty list")
     // Verifies filter by unknown user id returns empty result.
     void shouldReturnEmptyListForUnknownUserId() {
         // Sends GET /posts?userId=99999.
@@ -246,7 +246,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("GET /posts/99999/comments should return an empty list")
+    @DisplayName("TC22 - GET /posts/99999/comments should return an empty list")
     // Verifies nested route for unknown post id returns empty list.
     void shouldReturnEmptyCommentsForUnknownPost() {
         // Sends GET /posts/99999/comments.
@@ -261,7 +261,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("POST /posts with empty payload should still return a generated id")
+    @DisplayName("TC23 - POST /posts with empty payload should still return a generated id")
     // Verifies API simulation still responds with created status and id.
     void shouldCreatePostWithEmptyPayload() {
         // Builds empty payload.
@@ -279,7 +279,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("PUT /posts/99999 should return 500 in JSONPlaceholder")
+    @DisplayName("TC24 - PUT /posts/99999 should return 500 in JSONPlaceholder")
     // Verifies current API behavior for non-existing id during full update.
     void shouldPutNonExistingPostId() {
         // Builds full update payload for non-existing id.
@@ -303,7 +303,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("PATCH /posts/1 with empty payload should preserve existing fields")
+    @DisplayName("TC25 - PATCH /posts/1 with empty payload should preserve existing fields")
     // Verifies empty patch does not fail and keeps post id.
     void shouldPatchWithEmptyPayload() {
         // Builds empty patch payload.

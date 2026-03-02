@@ -24,7 +24,7 @@ class PostPayloadTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Create payload should build title, body and userId")
+    @DisplayName("TC09 - Create payload should build title, body and userId")
     // Verifies create payload contains title/body/userId with expected values.
     void shouldBuildCreatePayloadCorrectly() {
         // Builds payload for create-post operation.
@@ -43,7 +43,7 @@ class PostPayloadTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Update payload should build id, title, body and userId")
+    @DisplayName("TC10 - Update payload should build id, title, body and userId")
     // Verifies update payload contains id/title/body/userId with expected values.
     void shouldBuildUpdatePayloadCorrectly() {
         // Builds payload for full update (PUT-like) operation.
@@ -64,7 +64,7 @@ class PostPayloadTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Patch payload should build only title")
+    @DisplayName("TC11 - Patch payload should build only title")
     // Verifies patch payload contains only the partial field (title).
     void shouldBuildPatchPayloadCorrectly() {
         // Builds payload for partial update (PATCH-like) operation.

@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 class TestConfigInternalTest {
 
     @Test
-    @DisplayName("Should load properties from fallback file when classpath resource is missing")
+    @DisplayName("TC01 - Should load properties from fallback file when classpath resource is missing")
     void shouldLoadPropertiesFromFallback() throws Exception {
         Path tempFile = Files.createTempFile("config", ".properties");
         Files.writeString(tempFile, "api.content.type=text/plain\napi.practice.base.url=https://example.test\n");
@@ -33,7 +33,7 @@ class TestConfigInternalTest {
     }
 
     @Test
-    @DisplayName("Should throw when config file is missing in classpath and fallback")
+    @DisplayName("TC02 - Should throw when config file is missing in classpath and fallback")
     void shouldThrowWhenConfigIsMissing() {
         ClassLoader emptyClassLoader = new ClassLoader(null) {
         };
@@ -45,7 +45,7 @@ class TestConfigInternalTest {
     }
 
     @Test
-    @DisplayName("Should wrap IO error while loading properties")
+    @DisplayName("TC03 - Should wrap IO error while loading properties")
     void shouldWrapIOExceptionWhenLoadingProperties() throws Exception {
         Path tempDirectory = Files.createTempDirectory("config-dir");
 
@@ -61,7 +61,7 @@ class TestConfigInternalTest {
     }
 
     @Test
-    @DisplayName("Should open stream from fallback file")
+    @DisplayName("TC04 - Should open stream from fallback file")
     void shouldOpenConfigStreamFromFallback() throws Exception {
         Path tempFile = Files.createTempFile("config-stream", ".properties");
         Files.writeString(tempFile, "api.content.type=application/json\n");

@@ -23,7 +23,7 @@ class TestConfigTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Content type configuration should be application/json")
+    @DisplayName("TC35 - Content type configuration should be application/json")
     // Verifies content type is loaded as application/json.
     void shouldLoadContentTypeCorrectly() {
         // Asserts configured content type is exactly application/json.
@@ -33,7 +33,7 @@ class TestConfigTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("Practice base URL should point to JSONPlaceholder")
+    @DisplayName("TC36 - Practice base URL should point to JSONPlaceholder")
     // Verifies practice base URL exists and points to JSONPlaceholder.
     void shouldLoadPracticeBaseUrlCorrectly() {
         // Ensures base URL is available.
