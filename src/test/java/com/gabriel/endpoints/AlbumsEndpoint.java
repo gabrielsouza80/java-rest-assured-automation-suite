@@ -4,16 +4,13 @@ import static io.restassured.RestAssured.given;
 
 import java.util.Map;
 
-import com.gabriel.config.TestConfig;
-
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
 public class AlbumsEndpoint {
 
     private RequestSpecification request() {
-        return given()
-                .baseUri(TestConfig.getPracticeBaseUrl());
+        return given();
     }
 
     public Response getAlbums() {

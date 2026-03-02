@@ -1,18 +1,16 @@
 package com.gabriel.endpoints;
 
-import com.gabriel.config.TestConfig;
-import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
+import static io.restassured.RestAssured.given;
 
 import java.util.Map;
 
-import static io.restassured.RestAssured.given;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 
 public class PostsEndpoint {
 
     private RequestSpecification request() {
-        return given()
-                .baseUri(TestConfig.getPracticeBaseUrl());
+        return given();
     }
 
     public Response getPosts() {

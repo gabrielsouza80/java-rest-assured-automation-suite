@@ -10,7 +10,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
-import com.gabriel.config.TestConfig;
 import com.gabriel.endpoints.PostsEndpoint;
 
 import io.restassured.response.Response;
@@ -35,7 +34,6 @@ class PostsHardeningTest extends BaseTest {
     @DisplayName("TC41 - GET /invalid-route should return 404")
     void shouldReturnNotFoundForInvalidRoute() {
         Response response = given()
-                .baseUri(TestConfig.getPracticeBaseUrl())
                 .when()
                 .get("/invalid-route");
 
@@ -56,7 +54,6 @@ class PostsHardeningTest extends BaseTest {
     @DisplayName("TC44 - GET /posts?userId=abc should return empty list")
     void shouldHandleInvalidFilterTypeGracefully() {
         Response response = given()
-                .baseUri(TestConfig.getPracticeBaseUrl())
                 .queryParam("userId", "abc")
                 .when()
                 .get("/posts");
