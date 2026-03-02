@@ -11,8 +11,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
+import com.gabriel.config.TestData;
 import com.gabriel.endpoints.CommentsEndpoint;
-import com.gabriel.payloads.CommentPayload;
 
 import io.restassured.response.Response;
 
@@ -30,7 +30,7 @@ class CommentsCrudTest extends BaseTest {
         Response response = commentsEndpoint.getComments();
 
         assertThat(response.statusCode(), equalTo(200));
-        assertThat(response.path("size()"), greaterThan(0));
+        assertThat(response.path("size()"), equalTo(TestData.getExpectedResourceCount("comments")));
     }
 
     @Test
@@ -56,11 +56,7 @@ class CommentsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC64 - POST /comments should create a new comment")
     void shouldCreateNewComment() {
-        Map<String, Object> payload = CommentPayload.create(
-                EXISTING_POST_ID,
-                "Automation Comment",
-                "automation.comment@example.com",
-                "This is a synthetic comment for API tests");
+        Map<String, Object> payload = TestData.getCreateCommentData();
 
         Response response = commentsEndpoint.createComment(payload);
 
@@ -74,12 +70,7 @@ class CommentsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC65 - PUT /comments/{id} should update an existing comment")
     void shouldUpdateExistingComment() {
-        Map<String, Object> payload = CommentPayload.update(
-                EXISTING_COMMENT_ID,
-                EXISTING_POST_ID,
-                "Updated Comment Name",
-                "updated.comment@example.com",
-                "Updated comment body");
+        Map<String, Object> payload = TestData.getUpdateCommentData();
 
         Response response = commentsEndpoint.updateComment(EXISTING_COMMENT_ID, payload);
 
@@ -93,7 +84,7 @@ class CommentsCrudTest extends BaseTest {
     @Test
     @DisplayName("TC66 - PATCH /comments/{id} should partially update an existing comment")
     void shouldPartiallyUpdateComment() {
-        Map<String, Object> payload = CommentPayload.patch("Patched Comment Name");
+        Map<String, Object> payload = TestData.getPatchCommentData();
 
         Response response = commentsEndpoint.patchComment(EXISTING_COMMENT_ID, payload);
 

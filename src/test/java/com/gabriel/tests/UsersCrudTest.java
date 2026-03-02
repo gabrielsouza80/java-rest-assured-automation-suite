@@ -11,8 +11,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import com.gabriel.base.BaseTest;
+import com.gabriel.config.TestData;
 import com.gabriel.endpoints.UsersEndpoint;
-import com.gabriel.payloads.UserPayload;
 
 import io.restassured.response.Response;
 
@@ -20,7 +20,6 @@ class UsersCrudTest extends BaseTest {
 
     private static final int EXISTING_USER_ID = 1;
     private static final int NON_EXISTENT_USER_ID = 99999;
-    private static final String EXISTING_USERNAME = "Bret";
 
     private final UsersEndpoint usersEndpoint = new UsersEndpoint();
 
@@ -30,19 +29,21 @@ class UsersCrudTest extends BaseTest {
         Response response = usersEndpoint.getUsers();
 
         assertThat(response.statusCode(), equalTo(200));
-        assertThat(response.path("size()"), greaterThan(0));
+        assertThat(response.path("size()"), equalTo(TestData.getExpectedResourceCount("users")));
     }
 
     @Test
     @DisplayName("TC46 - GET /users/{id} should return an existing user")
     void shouldGetUserByIdSuccessfully() {
+        Map<String, Object> expectedUser = TestData.getExistingUserData();
+
         Response response = usersEndpoint.getUserById(EXISTING_USER_ID);
 
         assertThat(response.statusCode(), equalTo(200));
-        assertThat(response.path("id"), equalTo(EXISTING_USER_ID));
-        assertThat(response.path("name"), notNullValue());
-        assertThat(response.path("username"), notNullValue());
-        assertThat(response.path("email"), notNullValue());
+        assertThat(response.path("id"), equalTo(expectedUser.get("id")));
+        assertThat(response.path("name"), equalTo(expectedUser.get("name")));
+        assertThat(response.path("username"), equalTo(expectedUser.get("username")));
+        assertThat(response.path("email"), equalTo(expectedUser.get("email")));
     }
 
     @Test
@@ -56,10 +57,7 @@ class UsersCrudTest extends BaseTest {
     @Test
     @DisplayName("TC48 - POST /users should create a new user")
     void shouldCreateNewUser() {
-        Map<String, Object> payload = UserPayload.create(
-                "Gabriel QA",
-                "gabriel.qa",
-                "gabriel.qa@example.com");
+        Map<String, Object> payload = TestData.getCreateUserData();
 
         Response response = usersEndpoint.createUser(payload);
 
@@ -73,11 +71,7 @@ class UsersCrudTest extends BaseTest {
     @Test
     @DisplayName("TC49 - PUT /users/{id} should update an existing user")
     void shouldUpdateExistingUser() {
-        Map<String, Object> payload = UserPayload.update(
-                EXISTING_USER_ID,
-                "Updated User",
-                "updated.user",
-                "updated.user@example.com");
+        Map<String, Object> payload = TestData.getUpdateUserData();
 
         Response response = usersEndpoint.updateUser(EXISTING_USER_ID, payload);
 
@@ -91,7 +85,7 @@ class UsersCrudTest extends BaseTest {
     @Test
     @DisplayName("TC50 - PATCH /users/{id} should partially update an existing user")
     void shouldPartiallyUpdateUser() {
-        Map<String, Object> payload = UserPayload.patch("Patched User");
+        Map<String, Object> payload = TestData.getPatchUserData();
 
         Response response = usersEndpoint.patchUser(EXISTING_USER_ID, payload);
 
@@ -111,10 +105,13 @@ class UsersCrudTest extends BaseTest {
     @Test
     @DisplayName("TC52 - GET /users?username=Bret should filter users by username")
     void shouldFilterUsersByUsername() {
-        Response response = usersEndpoint.getUsersByUsername(EXISTING_USERNAME);
+        Map<String, Object> filter = TestData.getUserFilterByUsernameData();
+        String username = filter.get("username").toString();
+
+        Response response = usersEndpoint.getUsersByUsername(username);
 
         assertThat(response.statusCode(), equalTo(200));
         assertThat(response.path("size()"), greaterThan(0));
-        assertThat(response.path("[0].username"), equalTo(EXISTING_USERNAME));
+        assertThat(response.path("[0].username"), equalTo(username));
     }
 }

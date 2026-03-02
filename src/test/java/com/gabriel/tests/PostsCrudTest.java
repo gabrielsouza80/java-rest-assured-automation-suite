@@ -52,8 +52,8 @@ class PostsCrudTest extends BaseTest {
 
         // Asserts successful status.
         assertThat(response.statusCode(), equalTo(200));
-        // Asserts array size is greater than zero.
-        assertThat(response.path("size()"), greaterThan(0));
+        // Asserts array size matches official dataset size.
+        assertThat(response.path("size()"), equalTo(TestData.getExpectedResourceCount("posts")));
     }
 
     // Marks this method as a test.
@@ -62,17 +62,21 @@ class PostsCrudTest extends BaseTest {
     @DisplayName("TC13 - GET /posts/{id} should return an existing post")
     // Verifies fetching an existing post returns expected fields.
     void shouldGetPostByIdSuccessfully() {
+        Map<String, Object> expectedPost = TestData.getExistingPostData();
+
         // Sends GET /posts/{id} for known existing id.
         Response response = postsEndpoint.getPostById(EXISTING_POST_ID);
 
         // Asserts successful status.
         assertThat(response.statusCode(), equalTo(200));
         // Asserts returned id matches requested id.
-        assertThat(response.path("id"), equalTo(EXISTING_POST_ID));
-        // Asserts title exists.
-        assertThat(response.path("title"), notNullValue());
-        // Asserts userId exists.
-        assertThat(response.path("userId"), notNullValue());
+        assertThat(response.path("id"), equalTo(expectedPost.get("id")));
+        // Asserts title matches expected fixture.
+        assertThat(response.path("title"), equalTo(expectedPost.get("title")));
+        // Asserts body matches expected fixture.
+        assertThat(response.path("body"), equalTo(expectedPost.get("body")));
+        // Asserts userId matches expected fixture.
+        assertThat(response.path("userId"), equalTo(expectedPost.get("userId")));
     }
 
     // Marks this method as a test.
@@ -200,15 +204,18 @@ class PostsCrudTest extends BaseTest {
     @DisplayName("TC19 - GET /posts?userId=1 should filter posts by user")
     // Verifies userId filter returns only related posts.
     void shouldFilterPostsByUserId() {
+        Map<String, Object> filter = TestData.getPostFilterByUserIdData();
+        int userId = Integer.parseInt(filter.get("userId").toString());
+
         // Sends GET /posts?userId=1.
-        Response response = postsEndpoint.getPostsByUserId(1);
+        Response response = postsEndpoint.getPostsByUserId(userId);
 
         // Asserts successful status.
         assertThat(response.statusCode(), equalTo(200));
         // Asserts filtered list is not empty.
         assertThat(response.path("size()"), greaterThan(0));
         // Asserts first element belongs to user 1.
-        assertThat(response.path("[0].userId"), equalTo(1));
+        assertThat(response.path("[0].userId"), equalTo(userId));
     }
 
     // Marks this method as a test.
