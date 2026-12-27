@@ -40,7 +40,7 @@ For a specific class:
 ```
 
 ## CI
-Every push compiles the project. The tests run when the workflow is started manually in the Actions tab.
+Every push and pull request compiles the project and runs the tests with GitHub Actions.
 
 ## Configuration
 File: `src/test/resources/config/config.properties`
