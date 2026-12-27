@@ -11,14 +11,14 @@ The goal of this project is to practice, structure, and evolve API testing follo
 - VS Code (or any compatible IDE)
 
 ## Project Goals
-- Criar testes GET, POST, PUT, DELETE
-- Validar payloads JSON
+- Create GET, POST, PUT, PATCH and DELETE tests
+- Validate JSON payloads
 - Implement global Rest Assured configuration
 - Structure the project in layers (base, endpoints, payloads, tests)
 - Evolve toward authentication, parameterized tests, and reporting
 
 ## Prerequisites
-- JDK 21 instalado e configurado no `JAVA_HOME`
+- JDK 21 installed and set in `JAVA_HOME`
 - Maven 3.9+
 
 ## How to Run
@@ -38,6 +38,9 @@ For a specific class:
 ```powershell
 ./scripts/run-training.ps1 -TestClass PostsCrudTest
 ```
+
+## CI
+Every push compiles the project. The tests run when the workflow is started manually in the Actions tab.
 
 ## Configuration
 File: `src/test/resources/config/config.properties`
@@ -133,11 +136,11 @@ api.practice.base.url=https://jsonplaceholder.typicode.com
 - `PostsCrudTest` tests validate real API endpoints
 - This approach helps you learn structure first, then HTTP behavior
 
-## Initial Structure
+## Structure
 ```text
 src
  └── test
-      ├── java/com/gabriel
+      ├── java/com/jsonplaceholder
       │   ├── base
       │   ├── config
       │   ├── endpoints

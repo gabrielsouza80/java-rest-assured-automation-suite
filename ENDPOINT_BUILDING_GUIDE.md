@@ -295,6 +295,6 @@ response.header("Content-Type")
 - ✅ Still confused? Go back to **Step 1**
 
 **Need help? Check the real code:**
-- Endpoint: `src/test/java/com/gabriel/endpoints/PostsEndpoint.java`
-- Test: `src/test/java/com/gabriel/tests/PostsTrainingTest.java`
-- Payload: `src/test/java/com/gabriel/payloads/PostPayload.java`
+- Endpoint: `src/test/java/com/jsonplaceholder/endpoints/PostsEndpoint.java`
+- Test: `src/test/java/com/jsonplaceholder/tests/PostsTrainingTest.java`
+- Payload: `src/test/java/com/jsonplaceholder/payloads/PostPayload.java`

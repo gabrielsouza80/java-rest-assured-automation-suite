@@ -9,7 +9,7 @@ import java.util.Properties;
 public final class TestConfig {
 
     private static final Properties PROPERTIES = loadProperties(TestConfig.class.getClassLoader(),
-            Path.of("src", "main", "java", "com", "jsonplaceholder", "resources", "config", "config.properties"));
+            Path.of("src", "test", "resources", "config", "config.properties"));
 
     public static Properties loadProperties(ClassLoader classLoader, Path fallbackPath) {
         Properties properties = new Properties();

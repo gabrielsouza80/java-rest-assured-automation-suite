@@ -10,7 +10,7 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-$reportPath = Join-Path "target\surefire-reports" ("com.gabriel.tests.{0}.txt" -f $TestClass)
+$reportPath = Join-Path "target\surefire-reports" ("com.jsonplaceholder.tests.{0}.txt" -f $TestClass)
 if (-not (Test-Path $reportPath)) {
     $reportPath = Get-ChildItem "target\surefire-reports" -Filter "*.txt" |
     Sort-Object LastWriteTime -Descending |

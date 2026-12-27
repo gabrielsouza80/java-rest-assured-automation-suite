@@ -14,7 +14,7 @@ public final class TestData {
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
     private static final JsonNode ROOT = loadRoot(TestData.class.getClassLoader(),
-            Path.of("src", "main", "java", "com", "jsonplaceholder", "resources", "data", "tests-data.json"));
+            Path.of("src", "test", "resources", "data", "tests-data.json"));
 
     private TestData() {
     }
