@@ -286,7 +286,7 @@ class PostsCrudTest extends BaseTest {
     // Marks this method as a test.
     @Test
     // Human-readable test name.
-    @DisplayName("TC24 - PUT /posts/99999 should return 500 in JSONPlaceholder")
+    @DisplayName("TC24 - PUT /posts/99999 should return 404 for a non-existing post")
     // Verifies current API behavior for non-existing id during full update.
     void shouldPutNonExistingPostId() {
         // Builds full update payload for non-existing id.
@@ -303,8 +303,8 @@ class PostsCrudTest extends BaseTest {
         // Sends PUT /posts/99999.
         Response response = postsEndpoint.updatePost(NON_EXISTENT_POST_ID, payload);
 
-        // Asserts current API error behavior.
-        assertThat(response.statusCode(), equalTo(500));
+        // Asserts not-found status.
+        assertThat(response.statusCode(), equalTo(404));
     }
 
     // Marks this method as a test.
